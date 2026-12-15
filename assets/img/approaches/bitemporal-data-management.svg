@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" role="img" aria-labelledby="title desc">
+  <title id="title">Bitemporal data: one salary, two time axes</title>
+  <desc id="desc">A chart with valid time on the horizontal axis, December to March, and record time on the vertical axis. Below the record date 12 March, when the raise was entered, row 1 holds a salary of 5,000 for all valid dates. Above it, row 2 holds 5,000 for valid dates before 1 January and row 3 holds 5,400 from 1 January on. All periods shown are open towards later dates. Two queries share the valid date 31 January: as known on 25 January, when the payslip was issued, the answer is 5,000; as known today it is 5,400. The difference is 400 back pay for January.</desc>
+  <defs>
+    <style>
+      .heading { font: 700 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+      .value { font: 700 21px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+      .label { font: 700 17px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+      .small { font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #554b57; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#554b57"/></marker>
+  </defs>
+
+  <rect width="920" height="490" rx="22" fill="#f8f9fa"/>
+  <text x="460" y="40" text-anchor="middle" class="heading">Same valid date, two record times, two correct answers</text>
+
+  <g aria-label="Recorded salaries">
+    <rect x="180" y="226" width="420" height="180" fill="#e5f7fe"/>
+    <rect x="180" y="84" width="105" height="142" fill="#e5f7fe"/>
+    <rect x="285" y="84" width="315" height="142" fill="#ffe6d8"/>
+    <line x1="180" y1="226" x2="600" y2="226" stroke="#b85f2c" stroke-width="2.5"/>
+    <line x1="285" y1="226" x2="285" y2="84" stroke="#b85f2c" stroke-width="2.5"/>
+    <text x="232" y="158" text-anchor="middle" class="value">5,000</text>
+    <text x="232" y="180" text-anchor="middle" class="small">row 2</text>
+    <text x="495" y="178" text-anchor="middle" class="value">5,400</text>
+    <text x="495" y="200" text-anchor="middle" class="small">row 3</text>
+    <text x="495" y="282" text-anchor="middle" class="value">5,000</text>
+    <text x="495" y="304" text-anchor="middle" class="small">row 1</text>
+  </g>
+
+  <g aria-label="Axes">
+    <line x1="180" y1="406" x2="618" y2="406" stroke="#554b57" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="180" y1="406" x2="180" y2="66" stroke="#554b57" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="285" y1="406" x2="285" y2="413" stroke="#554b57" stroke-width="2"/>
+    <line x1="390" y1="406" x2="390" y2="413" stroke="#554b57" stroke-width="2"/>
+    <line x1="495" y1="406" x2="495" y2="413" stroke="#554b57" stroke-width="2"/>
+    <text x="232" y="429" text-anchor="middle" class="small">Dec</text>
+    <text x="337" y="429" text-anchor="middle" class="small">Jan</text>
+    <text x="442" y="429" text-anchor="middle" class="small">Feb</text>
+    <text x="547" y="429" text-anchor="middle" class="small">Mar</text>
+    <text x="390" y="464" text-anchor="middle" class="label">Valid time: when the salary applies</text>
+    <text x="168" y="136" text-anchor="end" class="small">today</text>
+    <text x="168" y="223" text-anchor="end" class="small">12 March</text>
+    <text x="168" y="242" text-anchor="end" class="small">raise entered</text>
+    <text x="168" y="343" text-anchor="end" class="small">25 January</text>
+    <text x="168" y="362" text-anchor="end" class="small">payslip issued</text>
+    <text transform="translate(36 236) rotate(-90)" text-anchor="middle" class="label">Record time: what the system knew</text>
+  </g>
+
+  <g aria-label="Queries">
+    <line x1="387" y1="406" x2="387" y2="130" stroke="#682d63" stroke-width="2" stroke-dasharray="5 5"/>
+    <line x1="387" y1="130" x2="644" y2="130" stroke="#682d63" stroke-width="2"/>
+    <line x1="387" y1="344" x2="644" y2="344" stroke="#682d63" stroke-width="2"/>
+    <circle cx="387" cy="130" r="8" fill="#682d63"/>
+    <circle cx="387" cy="344" r="8" fill="#682d63"/>
+    <text x="397" y="395" class="small">31 January</text>
+
+    <rect x="644" y="82" width="256" height="96" rx="10" fill="#ffffff" stroke="#682d63" stroke-width="2"/>
+    <text x="660" y="109" class="label">What do we owe?</text>
+    <text x="660" y="133" class="small">valid 31 Jan, as known today</text>
+    <text x="660" y="163" class="value">5,400</text>
+
+    <text x="772" y="243" text-anchor="middle" class="small">400 back pay for January</text>
+
+    <rect x="644" y="296" width="256" height="96" rx="10" fill="#ffffff" stroke="#682d63" stroke-width="2"/>
+    <text x="660" y="323" class="label">What did we know?</text>
+    <text x="660" y="347" class="small">valid 31 Jan, as known 25 Jan</text>
+    <text x="660" y="377" class="value">5,000</text>
+  </g>
+</svg>
