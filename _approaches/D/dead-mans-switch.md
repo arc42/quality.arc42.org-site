@@ -66,7 +66,7 @@ It reverses the burden of proof of [Watchdog Supervision](/approaches/watchdog-s
 - Rail vigilance control: a missed acknowledgement triggers a warning, then the emergency brake.
 - Three-position enabling switches stop on release *and* on full squeeze, countering the panic grip.
 - Confirmed commit (RFC 6241) rolls back remote changes that cut off the operator.
-- Trial boot: new firmware confirms its own health, or the bootloader falls back to the previous image.
+- [Trial boot](/approaches/ab-system-updates): new firmware confirms its own health, or the bootloader falls back to the previous image.
 - Leases apply the same expiry to machine authority (locks, leadership) — a distributed-coordination tactic.
 
 ## References

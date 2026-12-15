@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+  <title id="title">A/B system update: install, trial boot, then confirm or revert</title>
+  <desc id="desc">Four states of one device with slots A and B above shared data. One, install: version 1 runs in slot A while the updater writes and verifies version 2 in slot B. After a restart, two, trial boot: the bootloader counts the attempt, arms the watchdog and starts slot B; slot A is the fallback. A crash, hang or missed deadline resets the device for the next attempt. If version 2 confirms its health, state three a: slot B is active and slot A is the next update target. If no attempts are left, state three b: the bootloader starts slot A again and slot B is rejected. Shared data is not reverted.</desc>
+  <defs>
+    <style>
+      .heading { font: 700 21px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+      .label { font: 700 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+      .small { font: 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #554b57; }
+      .tiny { font: 13px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #554b57; }
+      .band { font: 700 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #2d2530; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#554b57"/></marker>
+  </defs>
+
+  <rect width="1120" height="500" rx="22" fill="#f8f9fa"/>
+  <text x="560" y="38" text-anchor="middle" class="heading">The old system stays bootable until the new one has confirmed itself</text>
+
+  <g aria-label="Install" transform="translate(30 164)">
+    <rect width="280" height="172" rx="12" fill="#ffffff" stroke="#8a7f8c" stroke-width="2"/>
+    <text x="140" y="26" text-anchor="middle" class="label">1 Install</text>
+    <rect x="14" y="40" width="122" height="62" rx="8" fill="#e8f5f1" stroke="#2f806d" stroke-width="3"/>
+    <text x="75" y="65" text-anchor="middle" class="band">Slot A: v1</text>
+    <text x="75" y="87" text-anchor="middle" class="small">running</text>
+    <rect x="144" y="40" width="122" height="62" rx="8" fill="#fff0e8" stroke="#b85f2c" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="205" y="65" text-anchor="middle" class="band">Slot B: v2</text>
+    <text x="205" y="87" text-anchor="middle" class="small">being written</text>
+    <rect x="14" y="110" width="252" height="24" rx="6" fill="#e5f7fe" stroke="#0079a3" stroke-width="1.5"/>
+    <text x="140" y="127" text-anchor="middle" class="tiny">shared data</text>
+    <text x="140" y="157" text-anchor="middle" class="small">Updater writes and verifies B</text>
+  </g>
+
+  <g aria-label="Trial boot" transform="translate(400 164)">
+    <rect width="280" height="172" rx="12" fill="#ffffff" stroke="#b85f2c" stroke-width="2"/>
+    <text x="140" y="26" text-anchor="middle" class="label">2 Trial boot</text>
+    <rect x="14" y="40" width="122" height="62" rx="8" fill="#ffffff" stroke="#554b57" stroke-width="2"/>
+    <text x="75" y="65" text-anchor="middle" class="band">Slot A: v1</text>
+    <text x="75" y="87" text-anchor="middle" class="small">fallback</text>
+    <rect x="144" y="40" width="122" height="62" rx="8" fill="#fff0e8" stroke="#b85f2c" stroke-width="3"/>
+    <text x="205" y="65" text-anchor="middle" class="band">Slot B: v2</text>
+    <text x="205" y="87" text-anchor="middle" class="small">on trial</text>
+    <rect x="14" y="110" width="252" height="24" rx="6" fill="#e5f7fe" stroke="#0079a3" stroke-width="1.5"/>
+    <text x="140" y="127" text-anchor="middle" class="tiny">shared data</text>
+    <text x="140" y="157" text-anchor="middle" class="small">Bootloader counts, arms watchdog</text>
+  </g>
+
+  <g aria-label="Confirmed" transform="translate(810 70)">
+    <rect width="280" height="172" rx="12" fill="#ffffff" stroke="#2f806d" stroke-width="2"/>
+    <text x="140" y="26" text-anchor="middle" class="label">3a Confirmed</text>
+    <rect x="14" y="40" width="122" height="62" rx="8" fill="#ffffff" stroke="#554b57" stroke-width="2"/>
+    <text x="75" y="65" text-anchor="middle" class="band">Slot A: v1</text>
+    <text x="75" y="87" text-anchor="middle" class="small">next target</text>
+    <rect x="144" y="40" width="122" height="62" rx="8" fill="#e8f5f1" stroke="#2f806d" stroke-width="3"/>
+    <text x="205" y="65" text-anchor="middle" class="band">Slot B: v2</text>
+    <text x="205" y="87" text-anchor="middle" class="small">active</text>
+    <rect x="14" y="110" width="252" height="24" rx="6" fill="#e5f7fe" stroke="#0079a3" stroke-width="1.5"/>
+    <text x="140" y="127" text-anchor="middle" class="tiny">shared data, may now migrate</text>
+    <text x="140" y="157" text-anchor="middle" class="small">Version 2 confirmed its health</text>
+  </g>
+
+  <g aria-label="Reverted" transform="translate(810 296)">
+    <rect width="280" height="172" rx="12" fill="#ffffff" stroke="#682d63" stroke-width="2"/>
+    <text x="140" y="26" text-anchor="middle" class="label">3b Reverted</text>
+    <rect x="14" y="40" width="122" height="62" rx="8" fill="#e8f5f1" stroke="#2f806d" stroke-width="3"/>
+    <text x="75" y="65" text-anchor="middle" class="band">Slot A: v1</text>
+    <text x="75" y="87" text-anchor="middle" class="small">active again</text>
+    <rect x="144" y="40" width="122" height="62" rx="8" fill="#ffffff" stroke="#554b57" stroke-width="2" stroke-dasharray="3 5"/>
+    <text x="205" y="65" text-anchor="middle" class="band">Slot B: v2</text>
+    <text x="205" y="87" text-anchor="middle" class="small">rejected</text>
+    <rect x="14" y="110" width="252" height="24" rx="6" fill="#e5f7fe" stroke="#0079a3" stroke-width="1.5"/>
+    <text x="140" y="127" text-anchor="middle" class="tiny">shared data, not reverted</text>
+    <text x="140" y="157" text-anchor="middle" class="small">Bootloader starts A again</text>
+  </g>
+
+  <line x1="310" y1="250" x2="396" y2="250" stroke="#554b57" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="353" y="238" text-anchor="middle" class="tiny">restart</text>
+
+  <path d="M680 225 L745 225 L745 156 L806 156" fill="none" stroke="#2f806d" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="745" y="142" text-anchor="middle" class="tiny">confirmed</text>
+
+  <path d="M680 275 L745 275 L745 382 L806 382" fill="none" stroke="#682d63" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <text x="745" y="404" text-anchor="middle" class="tiny">no attempts left</text>
+
+  <path d="M610 336 L610 376 L470 376 L470 340" fill="none" stroke="#b85f2c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="540" y="398" text-anchor="middle" class="small">crash, hang, or missed deadline:</text>
+  <text x="540" y="417" text-anchor="middle" class="small">reset, next attempt</text>
+</svg>
