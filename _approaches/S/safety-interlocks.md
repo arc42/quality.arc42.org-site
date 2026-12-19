@@ -58,7 +58,7 @@ Whether "safe" means fail-closed or fail-open depends on the primary hazard. A f
 ## Variants and Related Tactics
 
 - Dual-authorization (two-person rule) is an interlock where the precondition is independent confirmation from a second authorized actor.
-- Confirmation dialogs in user interfaces are software interlocks for irreversible actions — effective only when they require meaningful input (for example typing a resource name), not just a reflexive click.
+- Confirmation dialogs in user interfaces are software interlocks for irreversible actions — effective only when they require meaningful input (for example typing a resource name), not just a reflexive click. Where the action can be made reversible, [Undo by Design](/approaches/undo-by-design) replaces the dialog.
 - Permit-to-work systems in industrial settings combine physical interlocks with procedural authorization documents.
 - Fail-Safe Defaults complements interlocks: interlocks enforce preconditions before an operation, while fail-safe defaults define where the system goes when something unexpected happens during or after it.
 
