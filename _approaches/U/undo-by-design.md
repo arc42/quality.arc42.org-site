@@ -52,7 +52,7 @@ permalink: /approaches/undo-by-design
 - A webhook fires at commit: the interface says "undone", but the partner has already acted.
 - The hold runs in a browser timer; closing the tab drops the message.
 - Undo overwrites a colleague's newer edit.
-- A restored folder returns without its links or with access revoked meanwhile.
+- A restored folder returns without its links, or revives access revoked meanwhile.
 - A restore collides with a product number reassigned since deletion.
 - The notice vanishes before keyboard or screen-reader users reach it.
 
