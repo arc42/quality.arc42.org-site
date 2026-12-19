@@ -148,8 +148,8 @@ Within each dimension: published approaches first, then open candidates ordered 
 |:----:|:----:|----------|----------------------|:------:|
 | ✅ | — | Progressive Disclosure | Show primary actions first, reveal complexity on demand | G·P·O |
 | ✅ | — | Responsive Design | Adapt layout and interactions across screen sizes and inputs | G·P·O |
+| ✅ | — | Undo by Design | Make actions reversible (command log, soft delete) so users explore without fear — forgiveness over confirmation | ★ |
 | | P1 | Optimistic UI Updates | Apply user actions locally at once, reconcile with the server asynchronously, undo on rejection | ★ |
-| | P1 | Undo by Design | Make actions reversible (command log, soft delete) so users explore without fear — forgiveness over confirmation | ★ |
 | | P2 | Accessibility-First Design (WCAG) | Semantic HTML, keyboard nav, contrast, screen-reader support from day one | P·O |
 
 ---
