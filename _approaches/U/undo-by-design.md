@@ -2,7 +2,7 @@
 layout: approach
 title: "Undo by Design"
 tags: [usable]
-aka: [Reversible Actions]
+aka: [Reversible Actions, Soft Delete]
 supported_qualities: [user-error-protection, controllability, learnability]
 supported_qualities_notes:
   user-error-protection: "Users reverse a slip themselves, including the slips that a routinely clicked confirmation dialog lets through."
@@ -63,7 +63,7 @@ permalink: /approaches/undo-by-design
 - Race test: 10,000 cancels around the release moment each end cancelled or sent, never both, and the interface agrees.
 - Crash test: killing the release worker loses 0 held effects; every retry reuses its idempotency key.
 - Purge check: one day after expiry, 0 expired records remain in databases and search indexes.
-- Production signal: fewer than 1% of undo requests arrive too late.
+- Production signal: under e.g. 1% of undo requests arrive too late.
 
 ## Variants and Related Tactics
 
