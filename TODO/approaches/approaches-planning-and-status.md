@@ -211,6 +211,7 @@ Within each dimension: published approaches first, then open candidates ordered 
 | ✅ | — | A/B Testing | Run versions on different user groups to determine which performs best | B+ |
 | ✅ | — | API Gateway | Centralise routing, auth, and observability at the edge (secondary) | P·O |
 | ✅ | — | Sidecar | Attach cross-cutting infrastructure to a service as a co-located process | ★ |
+| ✅ | — | A/B System Updates | Install into an inactive boot slot, start it on trial, revert automatically without confirmation (also `#reliable`) | ★ |
 | | P1 | Manage Service Interactions | Mediate interactions so multiple service versions run simultaneously | B+ |
 | | P2 | Distributed Tracing + Correlation IDs | Propagate trace context across service hops so one request's path is reconstructable end-to-end | ★ |
 | | P2 | Immutable Infrastructure | Replace servers instead of mutating them; every change ships as a new image | ★ |
