@@ -54,3 +54,45 @@
     gap: 24px;
   }
 }
+
+.site-content .period-table-wrap {
+  overflow-x: auto;
+
+  &:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: none;
+  }
+
+  time {
+    white-space: nowrap;
+  }
+
+  table {
+    margin: 0;
+  }
+
+  @media screen and (max-width: $mobile-width) {
+    table {
+      font-size: $text-sm;
+    }
+
+    th,
+    td {
+      padding: 0.5em 0.25em;
+    }
+  }
+}
+
+.site-content .wrap-sql pre {
+  line-height: 1.35;
+
+  @media screen and (max-width: $mobile-width) {
+    font-size: $text-sm;
+    padding-inline: 0.5rem;
+  }
+
+  code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -5,86 +5,99 @@ tags: [suitable, reliable]
 aka: [Valid Time and Transaction Time]
 supported_qualities: [auditability, reproducibility, correctness, traceability]
 supported_qualities_notes:
-  auditability: "An auditor sees what the system knew at any past moment, not only what it knows today."
-  reproducibility: "Re-running a calculation at its original record time returns the original inputs, even after later corrections."
+  auditability: "Auditors can see which facts the system held when it made a decision."
+  reproducibility: "Retaining all input histories and the original calculation rules lets teams reproduce a decision after later corrections."
   correctness: "Late changes take effect for the period they apply to, so back pay and recalculations start from the right value."
-  traceability: "Record periods show in which order values for the same date replaced each other, so a changed result leads back to its correction."
+  traceability: "Following successive versions for the same effective date reveals which correction changed a result."
 tradeoffs: [code-complexity, usability, performance, privacy]
 tradeoff_notes:
-  code-complexity: "Every read needs a point on both axes, and one correction can split a period into several rows. Joins between bitemporal tables must align both periods. A forgotten condition still returns plausible rows, so the error surfaces in totals rather than as a failure."
-  usability: "Every edit raises the question whether the old value was wrong or has changed, and from which date. Users who think in one date per record need training and a form that separates corrections from changes."
-  performance: "Corrections add rows and remove none, so frequently corrected entities accumulate versions that every query has to filter. Without indexes covering both periods, or a separate table for currently believed rows, everyday lookups slow down as history grows."
+  code-complexity: "A correction can split one period into several rows. A join that ignores either time axis can silently double-count salaries."
+  usability: "Users must distinguish a new salary from a correction to an earlier one. Forms need to show which periods an edit will affect."
+  performance: "Frequent corrections accumulate historical rows. Without suitable indexes or a separate table for current versions, even everyday lookups can slow down as history grows."
   privacy: "Superseded rows keep personal data that the current view no longer shows, and erasure and retention duties apply to them as well. Database-managed history often rejects ordinary deletes, so erasure needs its own privileged and logged path."
-intent: "Record when a fact applied and when the system learned of it, so late corrections never erase what past decisions were based on."
-mechanism: "Give each row two periods: valid time, set by the business, and record time, assigned by the database. A correction closes the record period of the superseded row and inserts replacements; business values are never overwritten. Queries fix one point on each axis."
-applicability: "Use where facts change retroactively and past decisions must stay explainable: payroll, insurance, pricing, tax. Skip when corrections never arrive late, when one time axis suffices, or when archiving each issued document with its inputs answers every audit question."
+intent: "Preserve what a system knew when it made a decision, even after a correction changes the facts for that date."
+mechanism: "Give each fact a valid period and a record period. A correction closes the superseded row’s record period and inserts replacements in one transaction. A point-in-time query selects the row that covers both dates."
+applicability: "Use this approach when retroactive changes affect decisions you must explain, such as payroll, insurance claims or pricing. A single time axis or an archive of issued documents and their inputs may already answer every audit question."
 related: [preserve-facts-derive-interpretations, event-sourcing]
 related_notes:
-  preserve-facts-derive-interpretations: "Bitemporal data handles facts that turn out wrong or late; preserving facts handles interpretations that change while the facts stand."
-  event-sourcing: "An event log supplies record time through its append order; answering bitemporal questions also requires an effective date on each event."
+  preserve-facts-derive-interpretations: "Bitemporal history tracks corrections to facts, while preserving facts separately from policies lets teams revise their interpretation."
+  event-sourcing: "For bitemporal queries, an event log needs effective dates and a way to map record times to log positions."
 related_requirements: [every-data-modification-is-logged, reinterpret-domain-concept-from-historical-facts]
 related_requirements_notes:
-  every-data-modification-is-logged: "Record time preserves every superseded value and when it was replaced; the audit trail still has to add who changed it and why."
-  reinterpret-domain-concept-from-historical-facts: "Running both interpretations at the same record time keeps later corrections out, so every difference stems from the interpretation."
+  every-data-modification-is-logged: "Record history preserves earlier values, while a complete audit trail requires immutable records of every creation, update and deletion."
+  reinterpret-domain-concept-from-historical-facts: "Holding both dates fixed lets teams compare two policy versions against the same historical inputs."
 permalink: /approaches/bitemporal-data-management
 ---
 
-A pay rise takes effect in January, but HR enters it on 12 March. Payroll faces two questions: what do we owe for January, and what did we know when we issued the January payslip? A table with one time axis can answer only one of them.
+**When was it true? And when did we know it?** A pay rise takes effect on 1 January, but HR enters it on 12 March. Payroll must calculate the back pay and explain the original January payslip.
 
-Bitemporal data management stores both axes. **Valid time** states when a fact applies in the business. **Record time** (*transaction time* in the literature) states when this system held it to be true.
+**Valid time** describes when a fact applies in the business. **Record time** (also called *transaction time*) describes when this system held it to be true.
 
-![Valid time runs horizontally, record time vertically. Until 12 March, row 1 records a salary of 5,000 for all dates. From 12 March on, row 2 records 5,000 for dates before 1 January and row 3 records 5,400 from 1 January. Two queries for 31 January return 5,000 as known on 25 January and 5,400 as known today, a difference of 400 back pay.](/assets/img/approaches/bitemporal-data-management.svg)
+![Valid time runs horizontally and record time vertically. For 31 January, payroll knew about a salary of 5,000 on 25 January (row 1). After the 12 March correction, the salary remains 5,000 before January (row 2) and rises to 5,400 from 1 January (row 3).](/assets/img/approaches/bitemporal-data-management.svg)
+
+[Open the full-size salary diagram](/assets/img/approaches/bitemporal-data-management.svg)
 
 ## How It Works
 
-- Half-open periods, `[from, to)`, meet without gap or overlap.
-- The business sets valid time, past or future. Only the database sets record time.
-- A correction runs in one transaction. An extra row keeps the old value for valid dates the correction leaves untouched.
-- A database constraint rejects overlapping valid periods per key among currently believed rows.
-- Each payslip, quote, or report stores the record time it was calculated with.
-- Views or a repository default to "valid now, as known now".
+- The business sets the effective date. The persistence layer assigns record time and prevents users from backdating it.
+- Each period includes its start and excludes its end. Adjacent periods can share a boundary without counting it twice.
+- A correction preserves the old value in separate rows for any unaffected periods before or after the change.
+- A constraint prevents overlapping valid periods for the same employee at the same record time.
+- Each payslip stores the record time used to calculate it.
 
 ## Example
 
-On 12 March the raise closes row 1 and inserts rows 2 and 3 (record time shortened to dates):
+On 12 March, the correction closes row 1 and inserts rows 2 and 3. The table shows record times as dates. In `[start, end)`, ∞ means the period has no known end (`NULL` in the query).
 
-| row | salary | valid from | valid to | recorded from | recorded to |
-|----:|-------:|------------|------------|------------|------------|
-| 1 | 5,000 | 2025-01-01 | open | 2024-12-10 | 2026-03-12 |
-| 2 | 5,000 | 2025-01-01 | 2026-01-01 | 2026-03-12 | open |
-| 3 | 5,400 | 2026-01-01 | open | 2026-03-12 | open |
+<div class="period-table-wrap" role="region" aria-label="Salary history" tabindex="0" markdown="1">
+
+| Row | Salary | Valid period | Record period |
+|----:|-------:|--------------|---------------|
+| 1 | 5,000 | [<time>2025-01-01</time>, ∞) | [<time>2024-12-10</time>, <time>2026-03-12</time>) |
+| 2 | 5,000 | [<time>2025-01-01</time>, <time>2026-01-01</time>) | [<time>2026-03-12</time>, ∞) |
+| 3 | 5,400 | [<time>2026-01-01</time>, ∞) | [<time>2026-03-12</time>, ∞) |
+
+</div>
+
+Set `:valid_on` to 31 January 2026. Run the query twice with different values for `:known_at`.
+
+- **As known on 25 January**, the query returns **5,000** (row 1), the amount on the payslip.
+- **After the 12 March correction**, the same query returns **5,400** (row 3). Payroll owes **400** in back pay for January.
 
 ```sql
--- :valid_on = 2026-01-31, :known_at = 2026-01-25  -> row 1: 5,000 (January payslip)
--- :valid_on = 2026-01-31, :known_at = now         -> row 3: 5,400 (400 back pay for January)
 SELECT salary
-FROM   salary_history
-WHERE  employee_id   = :employee
-  AND  valid_from    <= :valid_on AND (valid_to    > :valid_on OR valid_to    IS NULL)
-  AND  recorded_from <= :known_at AND (recorded_to > :known_at OR recorded_to IS NULL);
+FROM salary_history
+WHERE employee_id = :employee
+  AND valid_from <= :valid_on
+  AND (valid_to > :valid_on
+       OR valid_to IS NULL)
+  AND recorded_from <= :known_at
+  AND (recorded_to > :known_at
+       OR recorded_to IS NULL);
 ```
+{: .wrap-sql }
 
 ## Failure Modes
 
-- A query omits the record-time condition, finds both 5,000 and 5,400 for January, and counts the employee twice.
-- The entry form asks for one date only. Corrections become changes from today, and earlier dates keep the wrong value.
-- Many databases stamp rows with the transaction's start time. A transaction that begins before a report and commits after it changes the report's rerun. Reading behind the oldest open write transaction prevents this.
-- An import copies the source's record time, and the history claims knowledge this system lacked.
-- Salaries are bitemporal but tax rates are not, so a recalculated payslip mixes past and present.
+- Omitting the record-time condition returns both January salaries and counts the employee twice.
+- A form defaults every change to today and prevents HR from entering the actual effective date.
+- Some databases timestamp changes at transaction start. A write that commits after a report runs can then change its rerun. Use commit-aware history or a stable cutoff before any pending writes.
+- Importing the source’s record time makes this system appear to know facts before it received them.
+- A recalculation uses historical salaries but today’s tax rates because only salaries have a record history.
 
 ## Verification
 
-- Recalculate at least 100 payslips with inputs corrected after issue, each at its stored record time: 100% match the originals.
-- Hold a write transaction open across a report run, commit, and rerun the report at its stored record time: identical results.
-- A scheduled check finds 0 row pairs per key that overlap in both periods.
-- Application accounts fail in 100% of attempts to set record time or change a closed row.
-- With ten times the expected corrections loaded, p95 latency of the current-value lookup stays within budget.
+- Choose at least 100 payslips whose inputs changed after issue. Recalculate each at its stored record time with the original rules. All results match the originals.
+- Hold a salary update open across a report run, commit it, then rerun at the stored record time. Both reports match.
+- A scheduled check finds zero pairs of rows per employee that overlap on both axes.
+- Every attempt by a business user to backdate record time or edit a closed row fails.
+- With ten times the expected corrections, p95 latency for current salary lookups stays within budget.
 
 ## Variants and Related Tactics
 
-- SQL:2011 covers record time with system-versioned tables and valid time with application-time periods. Many databases implement only one; constraints and triggers supply the other.
-- [Preserve Facts, Derive Interpretations](/approaches/preserve-facts-derive-interpretations) complements this tactic: record time returns a past decision's inputs, retained policy versions its rules.
-- [Event Sourcing](/approaches/event-sourcing) decides how state is stored, not which times a fact carries. Its events still need an effective date.
+- SQL:2011 defines system-versioned tables for record time and application-time periods for valid time.
+- [Preserve Facts, Derive Interpretations](/approaches/preserve-facts-derive-interpretations) retains the policies needed to interpret historical inputs.
+- [Event Sourcing](/approaches/event-sourcing) records changes in append order. To answer “what did we know on 25 January?”, map that date to a log position and replay events with their effective dates.
 
 ## References
 
