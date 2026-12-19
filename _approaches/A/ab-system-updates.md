@@ -57,8 +57,8 @@ Only the image switch is atomic. User data, configuration, and peripheral firmwa
 ## Verification
 
 - After power cuts at 1,000 random points during updates, the device boots a complete image.
-- After a seeded panic, hang, application crash, or network fault, the old version runs within 2 minutes and reads all data.
-- A backend outage during the trial reverts zero healthy devices.
+- After a seeded panic, hang, application crash, or dead network link, the old version runs within 2 minutes and reads all data.
+- A backend outage shorter than the server-contact deadline reverts zero healthy devices; a version that never reaches the server reverts at that deadline.
 - An old signed image boots as fallback before confirmation and is rejected after the counter advances.
 - A [canary](/approaches/canary-deployment) wave stops when its revert rate exceeds e.g. 1%.
 
@@ -81,7 +81,7 @@ A gateway updates from version 1 in slot A to version 2 in slot B, with two atte
 | 90 s | Bootloader | Finds no attempts left, starts slot A, records the reason |
 | 110 s | Version 1 | Runs again, reports the revert, declines version 2 from now on |
 
-A third attempt would add 45 seconds and break the two-minute limit of the [fleet update requirement](/requirements/fleet-ota-updates-with-safe-rollback).
+A third attempt would add 45 seconds and break the two-minute limit of the [fleet update requirement](/requirements/fleet-ota-updates-with-safe-rollback). A version that passes the local checks but never reaches the server misses that limit as well: it reverts only when the longer server-contact deadline expires.
 
 ## References
 
