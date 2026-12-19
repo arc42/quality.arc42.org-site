@@ -40,6 +40,7 @@ Within each dimension: published approaches first, then open candidates ordered 
 | ✅ | — | N-Version Redundancy and Voting | Run N independent paths, majority vote masks single failures (also `#safe`) | P·O·B+ |
 |✅ | P1 | Transactional Outbox | Write events and state in one local transaction; a relay publishes the outbox, solving dual-write | ★ |
 |✅ | P1 | Backpressure Propagation | Signal overload upstream so producers slow down before queues collapse | ★ |
+| ✅ | — | Bitemporal Data Management | Record when a fact applied and when the system learned of it, so late corrections keep past decisions explainable | ★ |
 | | P1 | Conflict-Free Replicated Data Types (CRDTs) | Data types whose replicas merge deterministically, allowing coordination-free concurrent writes | ★ |
 | | P1 | Consensus / Leader Election | Agree on one leader or value despite node failures (Raft, Paxos) — failover without split-brain | ★ |
 | | P1 | Predictive Fault Detection | Use predictive models to anticipate failures and trigger preventive action | ★·B+ |
