@@ -36,13 +36,13 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "esbuild": "^0.28.2",
     "gray-matter": "^4.0.3",
-    "lighthouse": "^13.8.0",
+    "lighthouse": "^13.9.1",
     "playwright-lighthouse": "^4.0.0",
-    "prettier": "^3.10.2",
-    "rimraf": "^6.1.4"
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.5"
   },
   "volta": {
     "node": "22.23.2",
