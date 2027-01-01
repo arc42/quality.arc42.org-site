@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-01T12:45:45.707Z",
+  "generatedAt": "2027-01-01T14:44:32.253Z",
   "totals": {
-    "pagesScanned": 37,
-    "violations": 4,
-    "incomplete": 75,
-    "passes": 1043,
-    "avgScore": 99
+    "pagesScanned": 38,
+    "violations": 42,
+    "incomplete": 40,
+    "passes": 1107,
+    "avgScore": 89
   }
 }
