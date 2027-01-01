@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-01T12:45:45.707Z",
+  "generatedAt": "2027-01-01T14:44:32.253Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -7,39 +7,56 @@
     "wcag21aa"
   ],
   "totals": {
-    "pagesScanned": 37,
-    "violations": 4,
-    "incomplete": 75,
-    "passes": 1043,
-    "avgScore": 99
+    "pagesScanned": 38,
+    "violations": 42,
+    "incomplete": 40,
+    "passes": 1107,
+    "avgScore": 89
   },
   "pages": [
     {
       "route": "/",
       "title": "Home | arc42 Quality Model",
       "url": "http://localhost:4000/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/dimensions/",
       "title": "Quality Dimensions | arc42 Quality Model",
       "url": "http://localhost:4000/dimensions/",
-      "violationsCount": 1,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 90,
+      "violationsCount": 2,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 80,
       "violations": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": 4
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
         }
       ]
     },
@@ -47,88 +64,178 @@
       "route": "/qualities/",
       "title": "Quality Characteristics | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/",
-      "violationsCount": 0,
+      "violationsCount": 1,
       "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/",
       "title": "Example Requirements | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/",
       "title": "Quality Standards | arc42 Quality Model",
       "url": "http://localhost:4000/standards/",
-      "violationsCount": 0,
-      "incompleteCount": 3,
-      "passesCount": 26,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 2,
+      "passesCount": 27,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/explorer/",
       "title": "Standards Explorer | arc42 Quality Model",
       "url": "http://localhost:4000/standards/explorer/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/approaches/",
       "title": "Solution Approaches | arc42 Quality Model",
       "url": "http://localhost:4000/approaches/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/aliases/",
       "title": "Quality Aliases and Synonyms | arc42 Quality Model",
       "url": "http://localhost:4000/aliases/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/full-quality-graph/",
       "title": "Quality Graph | arc42 Quality Model",
       "url": "http://localhost:4000/full-quality-graph/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 28,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "route": "/map/",
+      "title": "Your map | arc42 Quality Model",
+      "url": "http://localhost:4000/map/",
+      "violationsCount": 1,
+      "incompleteCount": 1,
       "passesCount": 27,
-      "score": 100,
-      "violations": []
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/aboutthissite/",
       "title": "About this Site | arc42 Quality Model",
       "url": "http://localhost:4000/aboutthissite/",
-      "violationsCount": 1,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 90,
+      "violationsCount": 2,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 80,
       "violations": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": 4
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
         }
       ]
     },
@@ -136,68 +243,121 @@
       "route": "/qualities/accessibility",
       "title": "Accessibility | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/accessibility",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/qualities/time-to-market",
       "title": "Time to Market | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/time-to-market",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/resources/",
       "title": "Resources | arc42 Quality Model",
       "url": "http://localhost:4000/resources/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/arc42-quality-model",
       "title": "arc42 Quality Model | quality characteristics, explained.",
       "url": "http://localhost:4000/articles/arc42-quality-model",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/challenge-with-quality",
       "title": "Challenges with Quality | arc42 Quality Model",
       "url": "http://localhost:4000/articles/challenge-with-quality",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/iso-25010-shortcomings",
       "title": "Shortcomings of ISO 25010 | arc42 Quality Model",
       "url": "http://localhost:4000/articles/iso-25010-shortcomings",
-      "violationsCount": 1,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 90,
+      "violationsCount": 2,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 80,
       "violations": [
         {
           "id": "aria-deprecated-role",
           "impact": "minor",
           "description": "Ensure elements do not use deprecated roles",
           "help": "Deprecated ARIA roles must not be used",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/aria-deprecated-role?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=playwright",
           "nodes": 2
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
         }
       ]
     },
@@ -205,58 +365,102 @@
       "route": "/articles/iso-25010-update-2023",
       "title": "Update on ISO 25010, version 2023 | arc42 Quality Model",
       "url": "http://localhost:4000/articles/iso-25010-update-2023",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/q42-for-iso-users/",
       "title": "Q42 for ISO-25010 Users | arc42 Quality Model",
       "url": "http://localhost:4000/articles/q42-for-iso-users/",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 26,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 27,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/quality-models",
       "title": "Quality Models | arc42 Quality Model",
       "url": "http://localhost:4000/articles/quality-models",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/sei-quality-model",
       "title": "SEI Quality Model | arc42 Quality Model",
       "url": "http://localhost:4000/articles/sei-quality-model",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/specify-quality-requirements",
       "title": "How to specify quality requirements | arc42 Quality Model",
       "url": "http://localhost:4000/articles/specify-quality-requirements",
-      "violationsCount": 1,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 90,
+      "violationsCount": 2,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 80,
       "violations": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
           "help": "Elements must meet minimum color contrast ratio thresholds",
-          "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
           "nodes": 5
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
         }
       ]
     },
@@ -264,161 +468,305 @@
       "route": "/articles/sum-of-all-iso",
       "title": "The Sum of All ISO | arc42 Quality Model",
       "url": "http://localhost:4000/articles/sum-of-all-iso",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/articles/what-is-quality",
       "title": "What is Quality? | arc42 Quality Model",
       "url": "http://localhost:4000/articles/what-is-quality",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 26,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 27,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/qualities/access-control",
       "title": "Access Control | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/access-control",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/qualities/accountability",
       "title": "Accountability | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/accountability",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/qualities/accuracy",
       "title": "Accuracy | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/accuracy",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/qualities/adaptability",
       "title": "Adaptability | arc42 Quality Model",
       "url": "http://localhost:4000/qualities/adaptability",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/access-control-is-enforced",
       "title": "Access control is enforced | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/access-control-is-enforced",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/access-control-via-sso",
       "title": "Access Control via SSO | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/access-control-via-sso",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/access-find-function-quickly",
       "title": "Access find function in three seconds | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/access-find-function-quickly",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/accessible-user-interface",
       "title": "Accessible User Interface | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/accessible-user-interface",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/requirements/accurate-estimate-of-insurance-rate",
       "title": "Accurate estimate of insurance contract rate | arc42 Quality Model",
       "url": "http://localhost:4000/requirements/accurate-estimate-of-insurance-rate",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/aiuc-1",
       "title": "AIUC-1 – AI Agent Standard | arc42 Quality Model",
       "url": "http://localhost:4000/standards/aiuc-1",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/c3a",
       "title": "C3A — Criteria enabling Cloud Computing Autonomy | arc42 Quality Model",
       "url": "http://localhost:4000/standards/c3a",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/cra",
       "title": "EU Cyber Resilience Act (CRA) — Regulation 2024/2847 | arc42 Quality Model",
       "url": "http://localhost:4000/standards/cra",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 28,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 29,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/dicom",
       "title": "DICOM — Digital Imaging and Communications in Medicine | arc42 Quality Model",
       "url": "http://localhost:4000/standards/dicom",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     },
     {
       "route": "/standards/do-178c",
       "title": "DO-178C - Software Considerations in Airborne Systems and Equipment Certification | arc42 Quality Model",
       "url": "http://localhost:4000/standards/do-178c",
-      "violationsCount": 0,
-      "incompleteCount": 2,
-      "passesCount": 30,
-      "score": 100,
-      "violations": []
+      "violationsCount": 1,
+      "incompleteCount": 1,
+      "passesCount": 31,
+      "score": 90,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+          "nodes": 1
+        }
+      ]
     }
   ]
 }
